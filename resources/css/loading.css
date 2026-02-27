@@ -1,0 +1,227 @@
+#ajax-loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(240, 244, 248, 0.72);
+    /* backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px); */
+    align-items: center;
+    justify-content: center;
+    animation: overlayIn 0.2s ease forwards;
+}
+
+#ajax-loading-overlay.show {
+    display: flex;
+}
+
+/* ── Card ── */
+.loader-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 2rem 2.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.07),
+        0 10px 32px -4px rgba(26, 127, 196, 0.12);
+    animation: cardIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    min-width: 200px;
+}
+
+/* ── Logo / Brand strip ── */
+.loader-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e9f0f8;
+    width: 100%;
+    justify-content: center;
+}
+
+.loader-brand-icon {
+    width: 28px;
+    height: 28px;
+    background: #1a7fc4;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-brand-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: #fff;
+}
+
+.loader-brand-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1a7fc4;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+}
+
+.loader-brand-name span {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ── Spinner ── */
+.spinner-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+}
+
+.spin-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #e2e8f0;
+}
+
+.spin-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #1a7fc4;
+    border-right-color: #1a7fc433;
+    animation: spin 0.9s linear infinite;
+}
+
+.spin-ring.inner {
+    inset: 10px;
+    border-top-color: #17a2b8;
+    border-right-color: transparent;
+    border-bottom-color: #17a2b822;
+    animation: spin 0.65s linear infinite reverse;
+}
+
+.spin-center {
+    position: absolute;
+    inset: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a7fc4;
+    box-shadow: 0 0 8px rgba(26, 127, 196, 0.5);
+    animation: pulseDot 0.9s ease-in-out infinite;
+}
+
+/* ── Text ── */
+.loader-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    letter-spacing: 0.05em;
+}
+
+.loader-label .dot {
+    display: inline-block;
+    color: #1a7fc4;
+    animation: bounce 1.2s ease-in-out infinite;
+}
+
+.loader-label .dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loader-label .dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* ── Progress bar ── */
+.progress-track {
+    width: 130px;
+    height: 4px;
+    background: #e9f0f8;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 45%;
+    background: linear-gradient(90deg, #1a7fc4, #17a2b8);
+    border-radius: 99px;
+    animation: progressSlide 1.4s ease-in-out infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes overlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: scale(0.88) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.7;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+@keyframes progressSlide {
+    0% {
+        margin-left: -45%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}

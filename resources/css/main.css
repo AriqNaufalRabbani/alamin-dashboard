@@ -1,0 +1,483 @@
+/* ════════════════════════════════════════════
+       [1] aim-btn-save  — Tombol Simpan
+    ════════════════════════════════════════════ */
+.aim-btn-save {
+    background: #1a7fc4;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #ffffff;
+    padding: 0.48rem 1.4rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(26, 127, 196, 0.28);
+    min-width: 140px;
+    justify-content: center;
+    user-select: none;
+}
+
+.aim-btn-save:hover:not(:disabled) {
+    background: #1567a8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(26, 127, 196, 0.38);
+}
+
+.aim-btn-save:disabled {
+    background: #1a7fc4;
+    opacity: 1;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Spinner di dalam button — pakai aim- bukan spinner-border Bootstrap */
+.aim-btn-save .aim-btn-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: aim-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+/* State: loading */
+.aim-btn-save.aim-is-loading .aim-btn-spinner {
+    display: inline-block;
+}
+
+.aim-btn-save.aim-is-loading .aim-btn-icon {
+    display: none !important;
+}
+
+.aim-btn-save.aim-is-loading .aim-btn-label {
+    opacity: 0.88;
+}
+
+/* State: success */
+.aim-btn-save.aim-is-success {
+    background: #198754;
+    box-shadow: 0 2px 8px rgba(25, 135, 84, 0.35);
+    pointer-events: none;
+}
+
+.aim-btn-save.aim-is-success .aim-btn-spinner {
+    display: none;
+}
+
+.aim-btn-save.aim-is-success .aim-btn-icon {
+    display: inline-block !important;
+}
+
+/* ════════════════════════════════════════════
+       [2] aim-form-overlay  — Overlay Card Form
+       position:relative wajib ada di parent card
+    ════════════════════════════════════════════ */
+.aim-form-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    /* di bawah swal2 (z:1060+), di atas form */
+    background: rgba(255, 255, 255, 0.87);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border-radius: inherit;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    animation: aim-fade-in 0.2s ease;
+}
+
+.aim-form-overlay.aim-visible {
+    display: flex;
+}
+
+/* Spinner orbit — nama berbeda dari .spinner-border Bootstrap */
+.aim-orbit-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+}
+
+.aim-orbit-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #e2e8f0;
+}
+
+.aim-orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #1a7fc4;
+    animation: aim-spin 0.85s linear infinite;
+}
+
+.aim-orbit-ring.aim-orbit-inner {
+    inset: 9px;
+    border-top-color: #17a2b8;
+    animation-direction: reverse;
+    animation-duration: 0.6s;
+}
+
+.aim-orbit-dot {
+    position: absolute;
+    inset: 50%;
+    transform: translate(-50%, -50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1a7fc4;
+    box-shadow: 0 0 8px rgba(26, 127, 196, 0.6);
+    animation: aim-pulse-dot 0.85s ease-in-out infinite;
+}
+
+/* Label dots */
+.aim-overlay-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.04em;
+}
+
+.aim-overlay-label .aim-dot {
+    color: #1a7fc4;
+    display: inline-block;
+    animation: aim-bounce 1.2s ease-in-out infinite;
+}
+
+.aim-overlay-label .aim-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.aim-overlay-label .aim-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Progress bar — nama berbeda dari .progress Bootstrap */
+.aim-prog-track {
+    width: 120px;
+    height: 3px;
+    background: #e9f0f8;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.aim-prog-fill {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, #1a7fc4, #17a2b8);
+    border-radius: 99px;
+    animation: aim-bar-slide 1.3s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════
+       [3] aim-toast-*  — Toast Notifikasi
+       Nama berbeda dari .toast Bootstrap
+    ════════════════════════════════════════════ */
+.aim-toast-stack {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    /* atas segalanya */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.aim-toast-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #1a7fc4;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    min-width: 260px;
+    max-width: 320px;
+    font-size: 0.82rem;
+    pointer-events: all;
+    animation: aim-toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.aim-toast-item.aim-toast-success {
+    border-left-color: #198754;
+}
+
+.aim-toast-item.aim-toast-error {
+    border-left-color: #dc3545;
+}
+
+.aim-toast-item.aim-toast-hiding {
+    animation: aim-toast-out 0.25s ease forwards;
+}
+
+.aim-toast-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.aim-toast-success .aim-toast-icon {
+    background: #d1fae5;
+    color: #198754;
+}
+
+.aim-toast-error .aim-toast-icon {
+    background: #fee2e2;
+    color: #dc3545;
+}
+
+.aim-toast-item:not(.aim-toast-success):not(.aim-toast-error) .aim-toast-icon {
+    background: #dbeafe;
+    color: #1a7fc4;
+}
+
+.aim-toast-title {
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 2px;
+}
+
+.aim-toast-msg {
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.aim-toast-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.aim-toast-close:hover {
+    color: #475569;
+}
+
+/* ════════════════════════════════════════════
+       Keyframes — prefix aim- semua
+    ════════════════════════════════════════════ */
+@keyframes aim-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes aim-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes aim-pulse-dot {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0.7;
+    }
+}
+
+@keyframes aim-bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+@keyframes aim-bar-slide {
+    0% {
+        margin-left: -40%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+@keyframes aim-toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aim-toast-out {
+    to {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+}
+
+/* ─── Demo-only styles ─────────────────────── */
+.aim-page-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #1e3a5f;
+}
+
+.aim-brand-icon {
+    width: 28px;
+    height: 28px;
+    background: #1a7fc4;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.aim-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    position: relative;
+    /* WAJIB untuk overlay */
+    overflow: hidden;
+}
+
+.aim-card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e9f0f8;
+    padding: 0.9rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.aim-card-header h6 {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #1e3a5f;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.aim-badge-level {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 99px;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.aim-form-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.28rem;
+    display: block;
+}
+
+.aim-btn-cancel {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.83rem;
+    color: #64748b;
+    padding: 0.48rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.aim-btn-cancel:hover {
+    background: #e2e8f0;
+    color: #374151;
+}
+
+.aim-code-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #1a7fc4;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.73rem;
+    color: #374151;
+    line-height: 1.9;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.aim-kw {
+    color: #7c3aed;
+}
+
+.aim-fn {
+    color: #1a7fc4;
+}
+
+.aim-str {
+    color: #059669;
+}
+
+.aim-cm {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.aim-nm {
+    color: #d97706;
+}

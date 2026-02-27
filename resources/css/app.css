@@ -1,0 +1,14 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
+@import "datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css";
+
+@import "./template.css";
+@import "./main.css";
+@import "./loading.css";
+
+/* Custom */
+/* body {
+    font-family: Arial, sans-serif;
+} */
+
