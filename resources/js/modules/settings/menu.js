@@ -38,6 +38,41 @@ $(document).ready(function () {
     })
 })
 
+$(document).on('change', '#AddModal #level, #EditModal #level', function (e) {
+    var modal       = $(this).closest(".modal");
+    var group_id    = modal.find("#group_id").val();
+    var level       = modal.find("#level").val();
+
+    if(level == '1'){
+        modal.find('#parent_id option:not([value=""])').remove();
+        modal.find('#parent_id').attr("disabled", true);
+
+        return false;
+    }
+
+    $.ajax({
+        url: '/settings/menu/getParentMenu',
+        type: 'GET',
+        dataType: "JSON",
+        data: {
+            group_id: group_id,
+            level: level,
+        },
+        beforeSend: function () {
+        },
+        success: function (data) {
+            console.log(data)
+
+            modal.find('#parent_id option:not([value=""])').remove();
+            modal.find('#parent_id').attr("disabled", false);
+            $.each(data, function(index, item) {
+                modal.find('#parent_id').append(
+                    `<option value="${item.id}">${item.name}</option>`
+                );
+            });
+        },
+    });
+})
 
 $(document).on('submit', '#AddModal #FormAddMenu', function (e) {
     e.preventDefault();
@@ -47,7 +82,7 @@ $(document).on('submit', '#AddModal #FormAddMenu', function (e) {
     if (!aimValidateForm(form)) return;
 
     $.ajax({
-        url: '/api/menu/store',
+        url: '/settings/menu/process_insert',
         type: 'POST',
         data: $(this).serialize(),
 
@@ -55,9 +90,10 @@ $(document).on('submit', '#AddModal #FormAddMenu', function (e) {
             aimShowLoading(form);       // ← aktifkan
         },
         success: function (res) {
-            aimHideLoading(form, 'success');
-            aimToast('success',
-                'Tersimpan', 'Data berhasil disimpan.');
+            // aimHideLoading(form, 'success');
+            // aimToast('success',
+            //     'Tersimpan', 'Data berhasil disimpan.');
+            window.location.reload();
         },
         error: function (xhr) {
             aimHideLoading(form, 'error');

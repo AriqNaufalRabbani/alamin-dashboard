@@ -20,6 +20,8 @@ Route::middleware('auth')->group(function () {
         Route::get('menu/addModal', [\App\Http\Controllers\Settings\MenuController::class, 'addModal']);
         Route::get('menu/editModal', [\App\Http\Controllers\Settings\MenuController::class, 'editModal']);
         
+        Route::get('menu/getParentMenu', [\App\Http\Controllers\Settings\MenuController::class, 'getParentMenu']);
+
         Route::post('menu/process_insert', [\App\Http\Controllers\Settings\MenuController::class, 'process_insert']);
         Route::post('menu/process_update', [\App\Http\Controllers\Settings\MenuController::class, 'process_update']);
         Route::post('menu/process_delete', [\App\Http\Controllers\Settings\MenuController::class, 'process_delete']);

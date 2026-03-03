@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use App\Models\MenuGroup;
+use Carbon\Carbon;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 
 class MenuController extends Controller
@@ -16,21 +20,22 @@ class MenuController extends Controller
     }
 
     public static function loadData(){
-        $response = Menu::query()
-            ->leftJoin('menu_groups as g', 'menus.group_id', '=', 'g.id')
-            // ->where('level', '<', 4)
-            ->where('menus.is_active', true)
-            ->whereNull(['menus.deleted_at'])
-            ->orderByRaw('g.sort ASC NULLS LAST')
-            ->orderBy('menus.level')
-            ->orderBy('menus.sort')
-            ->select('menus.*', 'g.name as group_name')
-            ->get()
-            // ->mapWithKeys(function ($menu) {
-            //     $prefix = str_repeat('　', $menu->level - 1);
-            //     return [$menu->id => $prefix . $menu->name . ' [Level ' . $menu->level . ']'];
-            // })
-            ;
+        // $response = Menu::query()
+        //     ->leftJoin('menu_groups as g', 'menus.group_id', '=', 'g.id')
+        //     // ->where('level', '<', 4)
+        //     ->where('menus.is_active', true)
+        //     ->whereNull(['menus.deleted_at'])
+        //     ->orderByRaw('g.sort ASC NULLS LAST')
+        //     ->orderBy('menus.level')
+        //     ->orderBy('menus.sort')
+        //     ->select('menus.*', 'g.name as group_name')
+        //     ->get()
+        //     // ->mapWithKeys(function ($menu) {
+        //     //     $prefix = str_repeat('　', $menu->level - 1);
+        //     //     return [$menu->id => $prefix . $menu->name . ' [Level ' . $menu->level . ']'];
+        //     // })
+        //     ;
+        $response = Menu::treeList();
 
         return DataTables::of($response)
                 ->addIndexColumn()
@@ -88,8 +93,51 @@ class MenuController extends Controller
         return view('settings.menu.add', compact('data'));
     }
 
-    public static function editModal()
+    public static function editModal(Request $request)
     {
         return view('settings.menu.edit');
+    }
+
+    public function getParentMenu(Request $request){
+        $result = Menu::getParentMenu($request->group_id, $request->level);
+
+        return response()->json($result, 200);
+    }
+
+    function process_insert(Request $request){
+        
+        if ($request->ajax()) {
+            
+            DB::beginTransaction();
+            try {
+
+                $data = [
+                    'name'              => $request->name,
+                    'group_id'          => $request->group_id,
+                    'url'               => '/' . $request->url,
+                    'parent_id'         => $request->parent_id,
+                    'level'             => $request->level,
+                    'sort'              => $request->sort,
+                    'icon'              => $request->icon,
+                    'is_active'         => $request->is_active,
+                    'created_at'        => Carbon::now(),
+                    'updated_at'        => Carbon::now(),
+                ];
+                
+                $user_access = Menu::create($data);
+
+                DB::commit();
+
+                flash()->success('Data berhasil disimpan!');
+                return response()->json([
+                    'status'    => 'success',
+                    'message'   => 'Menu berhasil ditambahkan'
+                ], 200);
+
+            } catch (\Throwable $th) {
+                DB::rollBack();
+                throw $th;
+            }
+        }
     }
 }
