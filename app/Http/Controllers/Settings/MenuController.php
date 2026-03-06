@@ -37,6 +37,7 @@ class MenuController extends Controller
         //     ;
         $response = Menu::treeList();
 
+
         return DataTables::of($response)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {

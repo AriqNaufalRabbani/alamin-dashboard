@@ -53,7 +53,8 @@ class Menu extends Model
                     level,
                     url,
                     sort,
-                    LPAD(sort::text, 5, '0') AS path
+                    LPAD(sort::text, 5, '0') AS path,
+                    is_active
                 FROM menus
                 WHERE parent_id IS NULL
                 AND is_active = true
@@ -67,7 +68,8 @@ class Menu extends Model
                     m.level,
                     m.url,
                     m.sort,
-                    mt.path || '.' || LPAD(m.sort::text, 5, '0')
+                    mt.path || '.' || LPAD(m.sort::text, 5, '0'),
+                    m.is_active
                 FROM menus m
                 JOIN menu_tree mt ON m.parent_id = mt.id
                 WHERE m.is_active = true
@@ -75,7 +77,7 @@ class Menu extends Model
             SELECT * FROM menu_tree
             ORDER BY path
         ";
-        return collect(DB::select($Query));
+        return Self::hydrate(DB::select($Query));
     }
 
     public function parent()
